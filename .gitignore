@@ -1,0 +1,10 @@
+.env
+backend/.env
+!backend/.env.example
+node_modules/
+dist/
+backend/venv/
+backend/__pycache__/
+*.pyc
+.env.*
+!.env.example

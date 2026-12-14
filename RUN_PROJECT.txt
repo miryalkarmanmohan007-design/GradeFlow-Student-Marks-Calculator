@@ -1,0 +1,14 @@
+GRADEFlow MARKS EDITOR - HOW TO RUN
+
+1. Extract the ZIP.
+2. Open the gradeflow-marks-editor folder in VS Code.
+3. Open Terminal > New Terminal.
+4. Run: npm install
+5. Run: npm run dev
+6. Open the Local URL shown (usually http://localhost:5173).
+
+EDIT MARKS:
+Log in, create a result, then click Edit in Recent Results.
+Change any marks and click Save Updated Marks.
+
+NOTE: This version retains the original uploaded project login behavior (email and password), and stores demo data in browser localStorage.

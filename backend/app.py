@@ -22,7 +22,6 @@ app.register_blueprint(results_bp, url_prefix="/api/results")
 def not_found(_):
     return jsonify({"error": "Endpoint not found"}), 404
 
-init_db()
-
 if __name__ == "__main__":
+    init_db()
     app.run(host="127.0.0.1", port=5000, debug=True)

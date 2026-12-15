@@ -3,7 +3,10 @@ import os
 import mysql.connector
 from config import Config
 
-CA_PATH = os.path.join(os.path.dirname(__file__), "isrgrootx1.pem")
+CA_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),
+    "isrgrootx1.pem"
+)
 
 def get_connection():
     return mysql.connector.connect(
@@ -49,8 +52,9 @@ def init_db():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             CONSTRAINT fk_results_user
-            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-        """)
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        )
+    """)
 
     conn.commit()
     cur.close()

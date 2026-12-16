@@ -1,4 +1,3 @@
-
 import os
 import mysql.connector
 from config import Config
@@ -8,13 +7,13 @@ CA_PATH = os.path.join(os.path.dirname(__file__), "isrgrootx1.pem")
 def get_connection():
     return mysql.connector.connect(
         host=Config.DB_HOST,
-        port=4000,
+        port=Config.DB_PORT,
         user=Config.DB_USER,
         password=Config.DB_PASSWORD,
         database=Config.DB_NAME,
         ssl_ca=CA_PATH,
         ssl_verify_cert=True,
-        ssl_verify_identity=True
+        ssl_verify_identity=True,
         use_pure=True
     )
 

@@ -54,7 +54,6 @@ def list_results(user):
     cur.close(); conn.close()
     return jsonify([serialize(row) for row in rows])
 
-
 @results_bp.post("")
 @token_required
 def create_result(user):
@@ -69,33 +68,16 @@ def create_result(user):
 
     conn = get_connection()
     cur = conn.cursor()
-
-    values = (
-        result_id,
-        user["id"],
-        name,
-        roll,
-        *marks,
-        total,
-        pct,
-        grade,
-        passed
-    )
-
+    values = (result_id, user["id"], name, roll, *marks, total, pct, grade, passed)
     placeholders = ",".join(["%s"] * len(values))
-
     sql = f"""INSERT INTO results
         (id,user_id,student_name,roll_number,{",".join(DB_COLUMNS)},total,percentage,grade,passed)
         VALUES ({placeholders})"""
-
     cur.execute(sql, values)
-
     conn.commit()
     cur.close()
     conn.close()
-
     return jsonify({"message": "Result saved.", "id": result_id}), 201
-
 
 @results_bp.put("/<result_id>")
 @token_required
@@ -106,6 +88,11 @@ def update_result(user, result_id):
     name, roll, marks = parsed
     total, pct, grade, passed = calculate(marks)
     conn = get_connection(); cur = conn.cursor()
+    # MySQL reports 0 changed rows when nothing differs, so check existence separately.
+    cur.execute("SELECT id FROM results WHERE id=%s AND user_id=%s", (result_id, user["id"]))
+    if not cur.fetchone():
+        cur.close(); conn.close()
+        return jsonify({"error": "Result not found."}), 404
     assignments = ",".join([f"{col}=%s" for col in DB_COLUMNS])
     cur.execute(
         f"""UPDATE results SET student_name=%s, roll_number=%s, {assignments},
@@ -114,9 +101,7 @@ def update_result(user, result_id):
         (name, roll, *marks, total, pct, grade, passed, result_id, user["id"])
     )
     conn.commit()
-    changed = cur.rowcount
     cur.close(); conn.close()
-    if not changed: return jsonify({"error": "Result not found."}), 404
     return jsonify({"message": "Result updated."})
 
 @results_bp.delete("/<result_id>")
